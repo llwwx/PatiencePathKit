@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="PatiencePathKit · Replay an early-stopping policy and validate selected checkpoints." width="100%">
 
-**Replay an early-stopping policy and validate selected checkpoints.**
+**Replay checkpoint selection after a warmup period.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,30 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Training recorded `c1` as the best checkpoint. If monitoring starts at step 2, that checkpoint is ineligible. Steps 2 and 3 improve in sequence, so stopping at step 3 is also a mismatch.
+
+```bash
+python patiencepathkit.py examples/warmup.json --json
+```
+
+[Input](examples/warmup.json) → [Full report](examples/warmup.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"evaluations":2,"best_step":3,"expected_stop":null,"violations":2,"warmup_evaluations":2}
+```
+
+## Where does the patience counter start?
+
+Set `monitor_from_step` to an integer from 0 through 10¹². The first logged step at or above it establishes the baseline. Earlier steps still undergo validation and appear in `details.warmup_steps`, but cannot select a checkpoint or consume patience. At least one monitored evaluation must remain.
+
+This example expects checkpoint `c3` and a null stop step. Patience counts evaluation events, even for sparse logs. Ties and improvements exactly equal to `min_delta` consume one event. Omit the field to monitor from the beginning.
+
+Open the [interactive demo](demo/index.html) locally and select **Warmup** to edit and rerun this case.
 
 ## Why PatiencePathKit?
 

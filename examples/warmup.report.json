@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "evaluations": 2,
+    "best_step": 3,
+    "expected_stop": null,
+    "violations": 2,
+    "warmup_evaluations": 2
+  },
+  "details": {
+    "trace": [
+      {
+        "step": 2,
+        "metric": 0.59,
+        "best": 0.59,
+        "wait": 0,
+        "improved": true
+      },
+      {
+        "step": 3,
+        "metric": 0.6,
+        "best": 0.6,
+        "wait": 0,
+        "improved": true
+      }
+    ],
+    "expected_checkpoint": "c3",
+    "errors": [
+      "stop_mismatch",
+      "checkpoint_mismatch"
+    ],
+    "extra_steps": [],
+    "warmup_steps": [
+      0,
+      1
+    ]
+  }
+}

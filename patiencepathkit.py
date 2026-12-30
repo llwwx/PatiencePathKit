@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Replay an early-stopping policy and validate selected checkpoints."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -57,6 +64,8 @@ def analyze(data, base_dir):
     pat = integer(data["patience"], 1, 10**9)
     if direction not in ("min", "max") or delta < 0:
         raise ValueError("invalid policy")
+    start = integer(data.get("monitor_from_step", 0), 0, 10**12)
+    warmup = []
     best = None
     best_id = None
     best_step = None
@@ -74,6 +83,9 @@ def analyze(data, base_dir):
             raise ValueError("invalid event order or checkpoint")
         previous = s
         seen.add(k)
+        if s < start:
+            warmup.append(s)
+            continue
         if stop is not None:
             extra.append(s)
             continue
@@ -89,7 +101,7 @@ def analyze(data, base_dir):
         if wait >= pat:
             stop = s
     if best is None:
-        raise ValueError("need evaluations")
+        raise ValueError("need an evaluation at or after monitor_from_step")
     actual = data["stopped_at"]
     if actual is not None:
         integer(actual, 0, 10**12)
@@ -103,7 +115,7 @@ def analyze(data, base_dir):
         errors.append("checkpoint_mismatch")
     if extra:
         errors.append("evaluations_after_stop")
-    return report(
+    result = report(
         not errors,
         {
             "evaluations": len(trace),
@@ -113,6 +125,10 @@ def analyze(data, base_dir):
         },
         {"trace": trace, "expected_checkpoint": best_id, "errors": errors, "extra_steps": extra},
     )
+    if "monitor_from_step" in data:
+        result["summary"]["warmup_evaluations"] = len(warmup)
+        result["details"]["warmup_steps"] = warmup
+    return result
 
 
 def main(argv=None):
@@ -126,12 +142,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

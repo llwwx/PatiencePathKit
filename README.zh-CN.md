@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="PatiencePathKit · 早停指标方向、容忍度、等待计数和最佳检查点复盘" width="100%">
 
-**早停指标方向、容忍度、等待计数和最佳检查点复盘**
+**按真实预热区间回放早停，复核选中的检查点。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,30 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+训练把 `c1` 记为最佳检查点。若从第 2 步才开始监控，`c1` 还在预热期。第 2 步和第 3 步连续改善，第 3 步停止也不符合策略。
+
+```bash
+python patiencepathkit.py examples/warmup.json --json
+```
+
+[输入](examples/warmup.json) → [完整报告](examples/warmup.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"evaluations":2,"best_step":3,"expected_stop":null,"violations":2,"warmup_evaluations":2}
+```
+
+## 耐心计数从哪里开始？
+
+将 `monitor_from_step` 设为 0 到 10¹² 的整数。第一条步号达到或超过该值的记录建立基线。此前的记录仍需通过校验，并列入 `details.warmup_steps`，但不参与选优或耐心计数。至少要有一次有效监控。
+
+本例应选择 `c3`，预期停止步为 `null`。即使评估间隔不等，耐心也按评估次数累计。持平、改善量恰好等于 `min_delta` 均消耗一次。省略该字段时从第一条开始监控。
+
+在本地打开[交互示例](demo/index.html)，选择 **Warmup** 即可修改输入并重算。
 
 ## 为什么用 PatiencePathKit
 
