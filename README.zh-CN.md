@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="PatiencePathKit · 早停指标方向、容忍度、等待计数和最佳检查点复盘" width="100%">
-
-**按真实预热区间回放早停，复核选中的检查点。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="PatiencePathKit · 从哪一步开始计算耐心值？" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/PatiencePathKit/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**回放预热期后的早停决策，核对停止步和选定检查点是否符合实际监控的指标历史。**
+
+[交互演示](#交互演示) · [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 训练把 `c1` 记为最佳检查点。若从第 2 步才开始监控，`c1` 还在预热期。第 2 步和第 3 步连续改善，第 3 步停止也不符合策略。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python patiencepathkit.py examples/warmup.json --json
@@ -22,11 +22,20 @@ python patiencepathkit.py examples/warmup.json --json
 
 [输入](examples/warmup.json) → [完整报告](examples/warmup.report.json)，`REVIEW`，退出码 `1`。
 
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"evaluations":2,"best_step":3,"expected_stop":null,"violations":2,"warmup_evaluations":2}
 ```
+
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="第 0、1 步属于预热。符合条件的最佳检查点是 c3，参与监控的各步都没有耗尽耐心值。" width="100%">
+
+> 在示例中把监控起点改为第 0 步。同一份记录将选中 c1，并在第 3 步触发早停。
 
 ## 耐心计数从哪里开始？
 
@@ -34,7 +43,13 @@ python patiencepathkit.py examples/warmup.json --json
 
 本例应选择 `c3`，预期停止步为 `null`。即使评估间隔不等，耐心也按评估次数累计。持平、改善量恰好等于 `min_delta` 均消耗一次。省略该字段时从第一条开始监控。
 
-在本地打开[交互示例](demo/index.html)，选择 **Warmup** 即可修改输入并重算。
+## 交互演示
+
+在本地打开 [demo/index.html](demo/index.html)，点击右上角的 **简体中文**。页面默认载入 **预热期** 样例。
+
+把监控起点设为第 0 步。第 1 步成为最佳检查点，随后连续两步没有提升，在第 3 步触发早停。
+
+<img src="assets/browser.png" alt="从第一个有效评估步开始回放训练日志。" width="100%">
 
 ## 为什么用 PatiencePathKit
 
@@ -42,11 +57,13 @@ python patiencepathkit.py examples/warmup.json --json
 - 训练超过停止点。
 - 选出的检查点落后于最佳分数。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · violations" width="100%">
+## 工作原理
+
+按评估事件回放早停策略。只有改善量严格大于 `min_delta` 才重置计数。以评估次数累计耐心，再将预期停止步和最佳检查点与日志对照。
 
 ## 快速开始
 
-下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+也可以打开 [demo/index.html](demo/index.html)，切换到中文后任选三组样例之一，或编辑 JSON 并点击 **重新分析**。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
@@ -62,11 +79,7 @@ patiencepathkit examples/clean.json --json
 patiencepathkit examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="PatiencePathKit 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按评估事件回放早停策略。只有改善量严格大于 `min_delta` 才重置计数。以评估次数累计耐心，再将预期停止步和最佳检查点与日志对照。
+<img src="assets/demo.zh-CN.svg" alt="PatiencePathKit 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -156,6 +169,8 @@ patiencepathkit [-h] [--version] [--json] input
 [Lightning EarlyStopping](https://lightning.ai/docs/pytorch/stable/reference/common/early_stopping) 在训练过程中控制早停。PatiencePathKit 在训练后回放评估与检查点记录，核对停止时机和选中的检查点。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

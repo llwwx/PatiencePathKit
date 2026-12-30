@@ -1,27 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>PatiencePathKit · 早停指标方向、容忍度、等待计数和最佳检查点复盘</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#79dfff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#79dfff" text-anchor="start">深度学习训练诊断</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">PatiencePathKit</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">早停指标方向、容忍度、等待计数和最佳检查点复盘</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#79dfff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">violations</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">PatiencePathKit</title>
+<desc id="desc">从哪一步开始计算耐心值？</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#f7f4e9" stroke="none" stroke-width="1" />
+<rect x="0.00" y="0.00" width="486.00" height="350.00" rx="0" fill="#164138" stroke="none" stroke-width="1" />
+<circle cx="351.00" cy="86.00" r="57.00" fill="#eab34f" stroke="none" stroke-width="1" />
+<path d="M0 120 Q81 78 140 120 C240 185 286 144 377 102 Q428 65 486 76 V350 H0Z" fill="#74b99a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 179 Q81 137 140 179 C240 244 286 203 377 161 Q428 124 486 135 V350 H0Z" fill="#3b8b72" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 238 Q81 196 140 238 C240 303 286 262 377 220 Q428 183 486 194 V350 H0Z" fill="#1b6853" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 297 Q81 255 140 297 C240 362 286 321 377 279 Q428 242 486 253 V350 H0Z" fill="#104c41" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M131 358 C127 296 389 305 296 254 C167 185 398 217 365 153" fill="none" stroke="#f7f4e9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="182.00" cy="322.00" r="11.00" fill="#eab34f" stroke="#164138" stroke-width="4" />
+<circle cx="313.00" cy="273.00" r="11.00" fill="#eab34f" stroke="#164138" stroke-width="4" />
+<circle cx="266.00" cy="221.00" r="11.00" fill="#eab34f" stroke="#164138" stroke-width="4" />
+<circle cx="365.00" cy="153.00" r="11.00" fill="#eab34f" stroke="#164138" stroke-width="4" />
+<path d="M365.00 150.00 L365.00 64.00" fill="none" stroke="#164138" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M365 64 L412 78 L365 93Z" fill="#a33a1e" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="541.0" y="66.0" fill="#116e53" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >模型训练  /  提前停止</text>
+<text x="536.0" y="172.0" fill="#164138" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="71.19" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >PatiencePathKit</text>
+<text x="536.0" y="231.0" fill="#164138" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >从哪一步开始计算耐心值？</text>
+<text x="541.0" y="303.0" fill="#a33a1e" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >monitor_from_step    2</text>
 </svg>

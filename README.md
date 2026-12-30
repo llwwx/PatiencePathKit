@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="PatiencePathKit · Replay an early-stopping policy and validate selected checkpoints." width="100%">
-
-**Replay checkpoint selection after a warmup period.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="PatiencePathKit · When does patience start?" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/PatiencePathKit/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Replay early stopping after warmup and check whether the logged stop and selected checkpoint agree with the monitored metric history.**
+
+[Interactive demo](#interactive-demo) · [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 Training recorded `c1` as the best checkpoint. If monitoring starts at step 2, that checkpoint is ineligible. Steps 2 and 3 improve in sequence, so stopping at step 3 is also a mismatch.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python patiencepathkit.py examples/warmup.json --json
@@ -22,11 +22,20 @@ python patiencepathkit.py examples/warmup.json --json
 
 [Input](examples/warmup.json) → [Full report](examples/warmup.report.json) · `REVIEW` · exit `1`.
 
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"evaluations":2,"best_step":3,"expected_stop":null,"violations":2,"warmup_evaluations":2}
 ```
+
+</details>
+
+<img src="assets/concept.svg" alt="Steps 0 and 1 are warmup. The best eligible checkpoint is c3, and no monitored step exhausts patience." width="100%">
+
+> Move the monitoring start to step 0 in the demo. The same log now selects c1 and reaches the stopping rule at step 3.
 
 ## Where does the patience counter start?
 
@@ -34,7 +43,13 @@ Set `monitor_from_step` to an integer from 0 through 10¹². The first logged st
 
 This example expects checkpoint `c3` and a null stop step. Patience counts evaluation events, even for sparse logs. Ties and improvements exactly equal to `min_delta` consume one event. Omit the field to monitor from the beginning.
 
-Open the [interactive demo](demo/index.html) locally and select **Warmup** to edit and rerun this case.
+## Interactive demo
+
+Open [demo/index.html](demo/index.html) locally. The **Warmup** example loads first.
+
+Choose step 0 as the start. Step 1 becomes the best checkpoint, and two later non-improvements trigger a stop at step 3.
+
+<img src="assets/browser.png" alt="Replay the training log from the first eligible evaluation." width="100%">
 
 ## Why PatiencePathKit?
 
@@ -42,11 +57,13 @@ Open the [interactive demo](demo/index.html) locally and select **Warmup** to ed
 - Training runs past the stop point.
 - The selected checkpoint trails the best score.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · violations" width="100%">
+## How it works
+
+Replay ordered evaluations with strict min_delta improvement and patience counted in evaluation events. Compare observed stopping event and best checkpoint against the declared policy.
 
 ## Quick start
 
-Open [demo/index.html](demo/index.html) locally in your browser. Select either fixture or edit the input.
+You can also open [demo/index.html](demo/index.html), choose any of the three examples or edit the JSON, then select **Analyze**.
 
 Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
@@ -62,11 +79,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 patiencepathkit examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="PatiencePathKit terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Replay ordered evaluations with strict min_delta improvement and patience counted in evaluation events. Compare observed stopping event and best checkpoint against the declared policy.
+<img src="assets/demo.svg" alt="PatiencePathKit terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -156,6 +169,8 @@ The first monitored evaluation establishes the baseline. A gain equal to `min_de
 [Lightning EarlyStopping](https://lightning.ai/docs/pytorch/stable/reference/common/early_stopping). Lightning controls training; this package verifies the recorded evaluation and checkpoint sequence after the fact.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
