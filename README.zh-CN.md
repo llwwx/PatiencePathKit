@@ -66,7 +66,7 @@ patiencepathkit examples/flagged.json
 
 ## 工作原理
 
-direction 取 min 或 max，min_delta 非负，patience 至少为 1。按递增 step 回放 metric 与 checkpoint，核对 stopped_at 与 selected_checkpoint。改善量恰等于阈值不算进步。
+按评估事件回放早停策略。只有改善量严格大于 `min_delta` 才重置计数。以评估次数累计耐心，再将预期停止步和最佳检查点与日志对照。
 
 ## 集成示例
 
@@ -109,7 +109,7 @@ patiencepathkit examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`direction` 取 `min` 或 `max`，`min_delta` 非负，`patience` 是至少为 1 的整数。`records` 中的整数 `step` 须严格递增，`metric` 须为有限数，`checkpoint` 须为不重复的非空字符串。`stopped_at` 填停止步号或 `null`，`selected_checkpoint` 填选中的检查点名称。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -149,7 +149,11 @@ patiencepathkit [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-工具不控制训练。
+第一条纳入监控的记录建立基线。改善量恰好等于 `min_delta` 时仍消耗一次耐心。首次应当停止后出现的记录会触发复核。工具不控制训练，也不进行测试集选优。
+
+## 相关接口
+
+[Lightning EarlyStopping](https://lightning.ai/docs/pytorch/stable/reference/common/early_stopping) 在训练过程中控制早停。PatiencePathKit 在训练后回放评估与检查点记录，核对停止时机和选中的检查点。
 
 ## 开发验证
 

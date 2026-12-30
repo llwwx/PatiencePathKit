@@ -149,7 +149,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-First event establishes best; equality at min_delta is not improvement. Records after first expected stop are violations. No test selection or training control.
+The first monitored evaluation establishes the baseline. A gain equal to `min_delta` consumes patience. Records after the first expected stop are violations. The audit neither controls training nor selects on test data.
 
 ## Related API
 
